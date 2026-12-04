@@ -313,8 +313,6 @@ function flightCard(f) {
   const baggageAdded = baggage.every(({key}) => e[key]);
   const mobile = mobileFlights();
   const inCart = cart.hasFlight(f.id);
-  const basketIcon = headerIcon(mobile && inCart ? 'basket-active' : 'basket');
-  const iconBooking = !mobile && inCart;
   const privateTransfer = f.includedPrivateTransfer || e.privateTransfer;
   const returnBaggageOnly = baggage.length === 1 && baggage[0].key === 'baggageBack';
   const extras = f.includedPrivateTransfer ? [] : [
@@ -347,9 +345,9 @@ function flightCard(f) {
       <div class="offer-buttons">
         <div><strong class="offer-price">${money(price)}</strong><span class="flight-offer-cashback">${mobileIcon('cashback')}Кешбэк + ${formatNumber(Math.floor(price / 100))}</span></div>
         <div class="cart-offer-actions">
-          ${cart.entry(f.id, price, basketIcon, inCart, { compact: mobile })}
-          <button type="button" class="button primary small" data-action="details" data-id="${f.id}" data-focus="start-booking-${f.id}" aria-haspopup="dialog" ${iconBooking ? 'aria-label="Забронировать" title="Забронировать"' : ''}>
-            ${iconBooking ? `<span class="cart-action-icon">${headerIcon('orders')}</span>` : 'Забронировать'}
+          ${cart.entry(f.id, price, headerIcon('basket'), inCart)}
+          <button type="button" class="button primary small" data-action="details" data-id="${f.id}" data-focus="start-booking-${f.id}" aria-haspopup="dialog" ${inCart ? 'aria-label="Забронировать" title="Забронировать"' : ''}>
+            ${inCart ? `<span class="cart-action-icon">${headerIcon('orders')}</span>` : 'Забронировать'}
           </button>
         </div>
       </div>

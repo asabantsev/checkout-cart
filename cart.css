@@ -179,13 +179,14 @@ body.cart-booking-screen { min-width: 0; }
     line-height: 16px;
   }
   .mobile-flight-header .cart-header-button .list-count { position: static; text-align: center; }
-  .mobile-flight-screen .offer-buttons { flex-wrap: wrap; }
-  .cart-offer-actions { gap: 6px; margin-inline-start: auto; }
-  .cart-offer-actions :is([data-cart-action='add'], .cart-saved) { padding-inline: 18px; }
+  .mobile-flight-screen .offer-buttons { flex-wrap: wrap; align-items: flex-end; }
+  .mobile-flight-screen .flight-offer-cashback { font-size: 14px; line-height: 16px; }
+  .cart-offer-actions { margin-inline-start: auto; }
 }
 
 @media (max-width: 375px) {
   .mobile-flight-screen .offer-buttons { gap: 6px; }
   .cart-offer-actions .button { padding-inline: 10px; }
-  .cart-offer-actions :is([data-cart-action='add'], .cart-saved) { padding-inline: 14px; }
+  .mobile-flight-screen .flight-offer-cashback { font-size: 12px; line-height: 14px; }
+  .cart-offer-actions .button:has(.cart-action-icon) { padding-inline: 14px; }
 }

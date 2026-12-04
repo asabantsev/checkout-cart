@@ -83,14 +83,10 @@ export function createCart({ root, flights, money, escape, photo, emptyIllustrat
     return `<button type="button" class="button ${style}" data-cart-action="${action}" ${attributes}>${label}</button>`;
   }
 
-  function entry(flight, price, icon, inCart, { compact = false } = {}) {
+  function entry(flight, price, icon, inCart) {
     const focus = `data-focus="cart-entry-${flight}"`;
     const iconLabel = `<span class="cart-action-icon">${icon}</span>`;
-    if (inCart) {
-      const label = compact ? iconLabel : 'В корзине';
-      const name = compact ? 'aria-label="В корзине, открыть корзину" title="Открыть корзину"' : '';
-      return button(label, 'basket', 'secondary small cart-saved', `${focus} ${name}`);
-    }
+    if (inCart) return button('В корзине', 'basket', 'secondary small cart-saved', focus);
     const name = 'aria-label="В корзину" title="В корзину"';
     return button(iconLabel, 'add', 'secondary small', `${focus} ${name} data-flight-id="${flight}" data-price="${price}"`);
   }
