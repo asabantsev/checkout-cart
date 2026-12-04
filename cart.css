@@ -1,5 +1,9 @@
 .cart-offer-actions { display: flex; flex: none; gap: 8px; }
-.cart-offer-actions .button.cart-saved { background: #ffe6dd; }
+.cart-offer-actions .button.cart-saved {
+  background: #ffe6dd;
+  color: var(--orange);
+  font-weight: 700;
+}
 .cart-offer-actions .button.cart-saved:hover { filter: brightness(.96); }
 .cart-desktop-header { padding-block: 0; justify-content: flex-start; }
 .cart-desktop-header .header-items { gap: 24px; }
